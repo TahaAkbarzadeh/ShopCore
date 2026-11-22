@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using ShopCore.Core.RepositoryContracts;
 using ShopCore.Infrastucture.Data;
+using ShopCore.Infrastucture.Repositories;
 using System.Threading.Tasks;
 
 namespace ShopCore.WebApi.StartUp
@@ -15,6 +17,7 @@ namespace ShopCore.WebApi.StartUp
             {
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
             });
+            services.AddScoped<IProductRepository, ProductRepository>();
             return services;
         }
     }

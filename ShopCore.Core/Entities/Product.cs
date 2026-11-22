@@ -22,4 +22,5 @@ namespace ShopCore.Core.Entities
          public Category catagory { get; set; }
 
     }
+
 }

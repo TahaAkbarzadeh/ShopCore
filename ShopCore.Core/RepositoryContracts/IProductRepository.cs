@@ -7,13 +7,13 @@ using System.Threading.Tasks;
 
 namespace ShopCore.Core.RepositoryContracts
 {
-    internal interface IProductRepository
+    public interface IProductRepository
     {
         /// <summary>
         /// Get All Product From DataBase
         /// </summary>
         /// <returns>return List of Product</returns>
-        Task<List<Product>> GetAllProductAsync();
+        Task<IEnumerable<Product>> GetAllProductAsync();
         /// <summary>
         /// Get All Product
         /// </summary>
@@ -39,7 +39,7 @@ namespace ShopCore.Core.RepositoryContracts
         /// </summary>
         /// <param name="product"></param>
         /// <returns>Return Updated Product</returns>
-        Task<Product> UpdateProductAsync(Product product);
+        Task<Product?> UpdateProductAsync(Product product);
 
         /// <summary>
         /// Delete Product From DataBase By Id
