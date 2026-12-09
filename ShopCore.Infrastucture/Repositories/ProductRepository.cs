@@ -22,8 +22,7 @@ namespace ShopCore.Infrastucture.Repositories
         {
             await _dbContext.Products.AddAsync(product);
             return await _dbContext.SaveChangesAsync() > 0;
-            
-            
+                    
         }
 
         public async Task<bool> DeleteProductByIdAsync(Guid productId)

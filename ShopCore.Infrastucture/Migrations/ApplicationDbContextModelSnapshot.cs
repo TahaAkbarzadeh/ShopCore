@@ -75,6 +75,7 @@ namespace ShopCore.Infrastucture.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("ProductPrice")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("StockQuantity")
@@ -84,7 +85,7 @@ namespace ShopCore.Infrastucture.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("Countries", (string)null);
+                    b.ToTable("Products", (string)null);
 
                     b.HasData(
                         new
@@ -121,7 +122,7 @@ namespace ShopCore.Infrastucture.Migrations
                     b.HasOne("ShopCore.Core.Entities.Category", "catagory")
                         .WithMany("Products")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("catagory");

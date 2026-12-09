@@ -32,5 +32,21 @@ namespace ShopCore.Core.Mapping
             productResponseDTO.ProductId = product.ProductId;
             return productResponseDTO;
         }
+
+        public static Product ProductUpdateDTOtoProduct(ProductUpdateDTO productUpdate) 
+        { 
+            if(productUpdate == null) 
+            {
+                throw new ArgumentNullException();
+            }
+            return new Product
+            {
+                ProductName = productUpdate.ProductName,
+                ProductDescription = productUpdate.ProductDescription,
+                CategoryId = productUpdate.CategoryId,
+                ProductPrice = productUpdate.ProductPrice,
+                StockQuantity = productUpdate.StockQuantity,
+            };
+        }
     }
 }

@@ -17,7 +17,7 @@ namespace ShopCore.WebApi.StartUp
             {
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
             });
-            services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<IProductRepository, ProductRepository>();    
             return services;
         }
     }

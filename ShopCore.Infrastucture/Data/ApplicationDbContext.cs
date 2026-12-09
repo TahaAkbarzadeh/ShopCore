@@ -19,10 +19,19 @@ namespace ShopCore.Infrastucture.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-            modelBuilder.Entity<Product>().ToTable("Countries");
+            modelBuilder.Entity<Product>().ToTable("Products");
             modelBuilder.Entity<Category>().ToTable("Categories");
-            //---------------------------------------------------------------------SeedData
-            modelBuilder.Entity<Category>().HasData(
+            modelBuilder.Entity<Product>()
+            .Property(p => p.ProductPrice)
+            .HasPrecision(18, 2);
+              modelBuilder.Entity<Product>()
+            .HasOne(p => p.catagory)
+            .WithMany(c => c.Products)
+            .HasForeignKey(p => p.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
+        
+        //---------------------------------------------------------------------SeedData
+        modelBuilder.Entity<Category>().HasData(
                 new Category
                 {
                     CategoryId = 1,
