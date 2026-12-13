@@ -17,6 +17,11 @@ namespace ShopCore.Core.RepositoryContracts
         /// <returns>if Deleting Is Successful will return true</returns>
         /// 
         Task<Category?> GetCategoryByIdAsync(int id);
+        /// <summary>
+        /// Delete category By id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         Task<bool> DeleteCategoryByIdAsync(int  id);
 
         /// <summary>

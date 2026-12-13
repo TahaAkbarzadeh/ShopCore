@@ -27,7 +27,7 @@ namespace ShopCore.Infrastucture.Repositories
 
         public async Task<bool> DeleteProductByIdAsync(Guid productId)
         {
-            var Product = _dbContext.Products.FirstOrDefaultAsync(p => p.ProductId == productId);
+            var Product =  await _dbContext.Products.FirstOrDefaultAsync(p => p.ProductId == productId);
             if (Product == null) 
             {
                return false;
