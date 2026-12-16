@@ -1,6 +1,6 @@
 ﻿using ShopCore.Core.DTO;
 using ShopCore.Core.RepositoryContracts;
-using ShopCore.Core.ServiceContracts;
+using ShopCore.Core.ServiceContracts.ProductServices;
 using System;
 using System.Collections.Generic;
 using System.Linq;

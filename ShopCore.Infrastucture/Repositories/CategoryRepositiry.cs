@@ -20,8 +20,9 @@ namespace ShopCore.Infrastucture.Repositories
         }
         public async Task<bool> AddCategoryAsync(Category category)
         {
-            if (category == null) return false;
-           await _dbContext.Categories.AddAsync(category);
+            ArgumentNullException.ThrowIfNull(category);
+
+            await _dbContext.Categories.AddAsync(category);
             return await _dbContext.SaveChangesAsync() > 0;
         }
 
@@ -29,7 +30,7 @@ namespace ShopCore.Infrastucture.Repositories
         {
             if(id <= 0 ) 
             {
-                throw new ArgumentNullException();
+                throw new ArgumentOutOfRangeException();
             }
             Category? category = await _dbContext.Categories.FirstOrDefaultAsync(temp => temp.CategoryId == id);
             if(category is null) return false;

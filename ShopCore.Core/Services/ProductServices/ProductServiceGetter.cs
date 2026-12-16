@@ -2,7 +2,7 @@
 using ShopCore.Core.Entities;
 using ShopCore.Core.Mapping;
 using ShopCore.Core.RepositoryContracts;
-using ShopCore.Core.ServiceContracts;
+using ShopCore.Core.ServiceContracts.ProductServices;
 using System;
 using System.Collections.Generic;
 using System.Linq;

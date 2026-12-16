@@ -4,10 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ShopCore.Infrastucture.Helpers
+namespace ShopCore.Core.Services.CategoryServices
 {
-    internal class TestDbContextFactory
+    internal class CategoryServiceAdder
     {
-        private readonly SqliteConnection _connection;
     }
 }

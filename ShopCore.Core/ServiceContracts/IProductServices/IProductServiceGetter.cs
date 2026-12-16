@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ShopCore.Core.ServiceContracts
+namespace ShopCore.Core.ServiceContracts.ProductServices
 {
     public interface IProductServiceGetter
     {
