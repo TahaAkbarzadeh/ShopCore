@@ -6,7 +6,13 @@ using System.Threading.Tasks;
 
 namespace ShopCore.Core.ServiceContracts.CategoryService
 {
-    internal interface ICategoryServiceDeleter
+    public interface ICategoryServiceDeleter
     {
+        /// <summary>
+        /// Delete Category From Database.
+        /// </summary>
+        /// <param name="Id"></param>
+        /// <returns>If Deletes true or False</returns>
+        public Task<bool> DeleteCategoryAsync(int Id);
     }
 }

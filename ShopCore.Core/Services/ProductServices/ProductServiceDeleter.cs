@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ShopCore.Core.Services
+namespace ShopCore.Core.Services.ProductServices
 {
     public class ProductServiceDeleter : IProductServiceDeleter
     {
