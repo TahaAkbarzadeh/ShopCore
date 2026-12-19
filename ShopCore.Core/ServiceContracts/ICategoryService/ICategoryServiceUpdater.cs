@@ -15,6 +15,6 @@ namespace ShopCore.Core.ServiceContracts.CategoryService
         /// <param name="id">The category ID.</param>
         /// <param name="categoryDto">The updated category information.</param>
         /// <returns>True if the update succeeds; otherwise, false.</returns>
-        public Task<bool> UpdateCategoryService(int id, CategoryUpdateDTO);
+        public Task<bool> UpdateCategoryService(int id, CategoryUpdateDTO categoryUpdateDTO);
     }
 }

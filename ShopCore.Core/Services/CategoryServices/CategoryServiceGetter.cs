@@ -22,12 +22,21 @@ namespace ShopCore.Core.Services.CategoryServices
         public async Task<IEnumerable<CategoryResponseDTO>> GetAllCategoriesAsync()
         {
            IEnumerable<Category> categories = await _categoryRepository.GetAllCategoryAsync();
-            categories.Select(temp => CategoryMapper.)
+            return categories.Select(category => CategoryMapper.CategoryToCategoryResponseDTO(category));                                                                             
         }
 
-        public Task<CategoryResponseDTO?> GetCategoryByIdAsync(int id)
+        public async Task<CategoryResponseDTO?> GetCategoryByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            if(id <= 0) 
+            {
+                throw new ArgumentOutOfRangeException(nameof(id));
+            }
+            Category? category =  await _categoryRepository.GetCategoryByIdAsync(id);
+            if(category == null) 
+            {
+                return null;
+            }
+            return CategoryMapper.CategoryToCategoryResponseDTO(category);
         }
     }
 }

@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace ShopCore.Core.Services.CategoryServices
 {
-    internal class CategoryServiceAdder : ICategoryServiceAdder
+    public class CategoryServiceAdder : ICategoryServiceAdder
     {
          private readonly ICategoryRepository _categoryRepository;
         public CategoryServiceAdder(ICategoryRepository categoryRepository)
