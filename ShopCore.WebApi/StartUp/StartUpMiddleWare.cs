@@ -2,6 +2,11 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using ShopCore.Core.RepositoryContracts;
+using ShopCore.Core.ServiceContracts.CategoryService;
+using ShopCore.Core.ServiceContracts.ProductServices;
+using ShopCore.Core.Services;
+using ShopCore.Core.Services.CategoryServices;
+using ShopCore.Core.Services.ProductServices;
 using ShopCore.Infrastucture.Data;
 using ShopCore.Infrastucture.Repositories;
 using System.Threading.Tasks;
@@ -17,7 +22,19 @@ namespace ShopCore.WebApi.StartUp
             {
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
             });
+            //Repository Layers
             services.AddScoped<IProductRepository, ProductRepository>();    
+            services.AddScoped<ICategoryRepository, CategoryRepositiry>();    
+            //Services
+            services.AddScoped<IProductServiceAdder, ProductServiceAdder>();
+            services.AddScoped<IProductServiceDeleter, ProductServiceDeleter>();
+            services.AddScoped<IProductServiceGetter, ProductServiceGetter>();
+            services.AddScoped<IProductServiceUpdater, ProductServiceUpdater>();
+            //-----------------------------------------------------------------
+            services.AddScoped<ICategoryServiceAdder, CategoryServiceAdder>();
+            services.AddScoped<ICategoryServiceDeleter, CategoryServiceDeleter>();
+            services.AddScoped<ICategoryServiceGetter, CategoryServiceGetter>();
+            services.AddScoped<ICategoryServiceUpdater, CategoryServiceUpdater>();
             return services;
         }
     }
