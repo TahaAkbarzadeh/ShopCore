@@ -60,7 +60,6 @@ namespace ShopCore.Infrastucture.Repositories
             }
             Product.ProductName = product.ProductName;
             Product.ProductDescription = product.ProductDescription;
-            Product.catagory = product.catagory;
             Product.CategoryId = product.CategoryId;
             Product.ProductPrice = product.ProductPrice;
             Product.StockQuantity = product.StockQuantity;

@@ -18,6 +18,7 @@ namespace ShopCore.WebApi.StartUp
     {
         public static IServiceCollection AddServices(this IServiceCollection services,IConfiguration configuration)
         {
+            services.AddControllers();
             services.AddDbContext<ApplicationDbContext>(options =>
             {
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
