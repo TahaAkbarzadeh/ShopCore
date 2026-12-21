@@ -248,41 +248,48 @@ namespace ShopCore.tests.Services
         [Fact]
         public async Task UpdateCategoryService_WhenUpdates_ShouldReturnTrue()
         {
-              
-                // Arrange
-                int id = 8;
+            // Arrange
+            int id = 8;
 
-                Category category = new Category()
-                {
-                    CategoryDescription = "test",
-                    CategoryName = "test",
-                    CategoryId = id
-                };
+            Category category = new Category()
+            {
+                CategoryDescription = "old description",
+                CategoryName = "old name",
+                CategoryId = id
+            };
 
-                CategoryUpdateDTO categoryUpdate = new CategoryUpdateDTO()
-                {
-                    CategoryDescription = "test",
-                    CategoryName = "test"
-                };
+            CategoryUpdateDTO categoryUpdate = new CategoryUpdateDTO()
+            {
+                CategoryDescription = "test",
+                CategoryName = "test"
+            };
 
-                _mockRepository
-                    .Setup(temp => temp.UpdateCategoryAsync(
-                        It.IsAny<Category>()))
-                    .ReturnsAsync(true);
+            _mockRepository
+                .Setup(temp => temp.GetCategoryByIdAsync(id))
+                .ReturnsAsync(category);
 
-                // Act
-                var result = await _categoryServiceUpdater
-                    .UpdateCategoryService(id, categoryUpdate);
+            _mockRepository
+                .Setup(temp => temp.UpdateCategoryAsync(It.IsAny<Category>()))
+                .ReturnsAsync(true);
 
-                // Assert
-                Assert.True(result);
+            // Act
+            var result = await _categoryServiceUpdater
+                .UpdateCategoryService(id, categoryUpdate);
 
-                _mockRepository.Verify(
-                    temp => temp.UpdateCategoryAsync(It.IsAny<Category>()),
-                    Times.Once);
-              
+            // Assert
+            Assert.True(result);
+
+            Assert.Equal("test", category.CategoryName);
+            Assert.Equal("test", category.CategoryDescription);
+
+            _mockRepository.Verify(
+                temp => temp.GetCategoryByIdAsync(id),
+                Times.Once);
+
+            _mockRepository.Verify(
+                temp => temp.UpdateCategoryAsync(It.IsAny<Category>()),
+                Times.Once);
         }
-
         #endregion
 
     }

@@ -22,5 +22,12 @@ namespace ShopCore.Core.ServiceContracts.ProductServices
         /// <param name="productName">The Name That We Want Search</param>
         /// <returns>Returns List Of ProductResponseDTO</returns>
         Task<IEnumerable<ProductResponseDTO>> SearchByNameProductService(string productName);
+
+        /// <summary>
+        /// Get Product By Id
+        /// </summary>
+        /// <param name="guid"></param>
+        /// <returns></returns>
+        Task<ProductResponseDTO> GetProductBtIdAsyncService(Guid guid);
     }
 }

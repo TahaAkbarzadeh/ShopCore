@@ -24,6 +24,23 @@ namespace ShopCore.Core.Services.ProductServices
             return Products.Select(ProductMapper.ProductToProductResponseDTO);
         }
 
+        public async Task<ProductResponseDTO> GetProductBtIdAsyncService(Guid guid)
+        {
+            if(guid == Guid.Empty) 
+            {
+                throw new ArgumentException("Invalid product ID", nameof(guid));
+
+            }
+
+            Product? product = await _productRepository.GetProductByIdAsync(guid);
+            if (product == null) 
+            {
+                throw new KeyNotFoundException(nameof(product));
+            }
+            return ProductMapper.ProductToProductResponseDTO(product);
+
+        }
+
         public async Task<IEnumerable<ProductResponseDTO>> SearchByNameProductService(string productName)
         {
             IEnumerable<Product> products = new List<Product>();

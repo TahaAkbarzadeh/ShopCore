@@ -21,6 +21,11 @@ namespace ShopCore.Core.Services.ProductServices
         }
         public async Task<ProductResponseDTO> UpdateProductService(Guid id, ProductUpdateDTO productUpdateDTO)
         {
+            if(id == Guid.Empty) 
+            {   
+                throw new ArgumentNullException();
+            }
+
           Product? product = await _productRepository.GetProductByIdAsync(id);
             if (product == null) 
             {
