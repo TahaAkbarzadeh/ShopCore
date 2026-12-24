@@ -6,7 +6,7 @@ namespace ShopCore.WebApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ProductController : Controller
+    public class ProductController : ControllerBase
     {
         private readonly IProductServiceGetter _productServiceGetter;
 
