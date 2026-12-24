@@ -10,7 +10,7 @@ namespace ShopCore.WebApi.Controllers
     {
         private readonly IProductServiceGetter _productServiceGetter;
 
-        public ProductController(ProductServiceGetter productServiceGetter)
+        public ProductController(IProductServiceGetter productServiceGetter)
         {
             _productServiceGetter = productServiceGetter;   
         }
