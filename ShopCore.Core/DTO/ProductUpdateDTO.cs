@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,12 +9,21 @@ namespace ShopCore.Core.DTO
 {
     public class ProductUpdateDTO
     {
-            public string ProductName { get; set; }
-            public string ProductDescription { get; set; }
-            public decimal ProductPrice { get; set; }
-            public int StockQuantity { get; set; }
-            public int CategoryId { get; set; }
+        [Required]
+        [StringLength(100, MinimumLength = 3)]
+        public string ProductName { get; set; } = string.Empty;
 
- 
+        [Required]
+        [StringLength(1000)]
+        public string ProductDescription { get; set; } = string.Empty;
+
+        [Range(0.01, 100000000)]
+        public decimal ProductPrice { get; set; }
+
+        [Range(0, int.MaxValue)]
+        public int StockQuantity { get; set; }
+
+        [Range(1, int.MaxValue)]
+        public int CategoryId { get; set; }
     }
 }
